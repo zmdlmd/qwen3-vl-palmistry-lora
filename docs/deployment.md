@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This document freezes the current recommended deployment stack for the repository.
+This guide describes the historical strict v2 demo. See the [run guide](workflow.md) for prerequisites and [PalmGuide](https://github.com/zmdlmd/PalmGuide) for the current application.
 
 ## Default Deployment Stack
 
@@ -54,55 +54,22 @@ The standalone gate classifier also applies threshold fallback:
 
 This is intentional and should remain enabled in production.
 
-## Quick Start
+## Run locally
 
-### Gradio
+Use a trusted base, adapter and classifier that match the selected architecture. The repository contains example paths only. Copy the settings once, then edit the local file before running either launcher.
 
 ```bash
-cp configs/palmistry/inference.strict_grpo_v2.env.example configs/palmistry/inference.strict_grpo_v2.env
-bash scripts/palmistry/run_gradio.sh configs/palmistry/inference.strict_grpo_v2.env
+cp -n configs/palmistry/inference.strict_grpo_v2.env.example configs/palmistry/inference.strict_grpo_v2.env
 ```
 
-### CLI
+Set `BASE_MODEL_PATH`, `LORA_PATH`, `GATE_CLASSIFIER_PATH`, `DEVICE` and `DEVICE_MAP`. The example profile binds Gradio to all interfaces. Set `GRADIO_SERVER_NAME=127.0.0.1` in the local file for a private demonstration. The default port is 7860.
 
 ```bash
-cp configs/palmistry/inference.strict_grpo_v2.env.example configs/palmistry/inference.strict_grpo_v2.env
 bash scripts/palmistry/run_infer.sh /path/to/hand.png configs/palmistry/inference.strict_grpo_v2.env
-```
-
-## Configuration Notes
-
-The main configuration file is:
-
-- `configs/palmistry/inference.strict_grpo_v2.env.example`
-
-Typical fields to update locally:
-
-- `BASE_MODEL_PATH`
-- `DEVICE`
-- `DEVICE_MAP`
-- `GRADIO_SERVER_PORT`
-
-Usually you should not change these without a reason:
-
-- `LORA_PATH`
-- `GATE_CLASSIFIER_PATH`
-- `GATE_CLASSIFIER_MIN_CONFIDENCE`
-- `GATE_CLASSIFIER_CONTINUE_MIN_CONFIDENCE`
-- `GATE_CLASSIFIER_RETAKE_MIN_CONFIDENCE`
-- `GATE_CLASSIFIER_MIN_MARGIN`
-
-## AutoDL Example
-
-Example launch pattern on AutoDL:
-
-```bash
-cd /root/autodl-tmp/Qwen/Qwen3_FineTune/Qwen-VL-Series-Finetune
-cp configs/palmistry/inference.strict_grpo_v2.env.example configs/palmistry/inference.strict_grpo_v2.env
 bash scripts/palmistry/run_gradio.sh configs/palmistry/inference.strict_grpo_v2.env
 ```
 
-If you need a public demo endpoint, map the chosen Gradio port in the AutoDL console.
+Record any changes to the classifier confidence and margin thresholds before comparing runs. A fallback to the generative gate changes the comparison.
 
 ## Release Checklist
 
@@ -123,14 +90,6 @@ Before calling a version deployable, confirm:
 - the current evaluation set is still derived from the same main dataset family
 - a real external photo set is still needed for final generalization validation
 
-## Next Planned Upgrade
+## Later comparisons
 
-After this release baseline is frozen, the next research step should be:
-
-- `strict GRPO v4`
-
-Its goal should be narrow and explicit:
-
-- preserve uncertainty honesty
-- recover report reference alignment
-- avoid unnecessary over-cautious behavior on normal images
+The follow-up study included GRPO v3, GRPO v4 and SAPO v1. The [five-run holdout comparison](strict_sft_v2_grpo_v2_v3_v4_sapo_v1_holdout_comparison.md) explains why the earlier GRPO v2 configuration remained the demo choice.

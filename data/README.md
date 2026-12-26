@@ -1,6 +1,8 @@
 # Data Notes
 
-This repository does not track the real hand image dataset or the full GPT-5 generated annotations.
+The public [conversation fixture](examples/palmistry_llava.sample.json) is fictional. Its filename illustrates the link to a teacher manifest. No matching photo is provided. Use this example to test the parser and required fields, never as a visual training label.
+
+Run `python -m unittest discover -s tests -v` from the repository root. This also checks how the splitter groups augmented filenames. The private photographs and teacher annotations used for the research runs are excluded.
 
 Local-only files:
 
